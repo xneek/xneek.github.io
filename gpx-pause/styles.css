@@ -1,0 +1,177 @@
+:root {
+  --mw: 80dvw; 
+  --accent: #827B60;
+  --accent2: #81613C;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100dvw;
+  height: 100dvh;
+  font-family: Arial, Helvetica, sans-serif;
+
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+
+
+
+main {
+  display: flex;
+  #map {
+    width: var(--mw);
+    height: 100dvh;
+  }
+
+  aside {
+    height: 100dvh;
+    outline: 1px solid red;
+    width: calc(100% - var(--mw));
+    overflow-y: scroll;
+
+    table {
+      thead th {
+        position: sticky;
+        top:0;
+        background: #f8f8f8;
+      }
+      width: 100%;
+      border-collapse: collapse;
+      font-family: monospace;
+      font-size: 11px;
+      border-collapse: collapse;
+      
+      td, th {
+        border: 1px solid gray;
+        text-align: right;
+      }
+
+      tbody td {
+        cursor: pointer
+      }
+    }
+  }
+}
+
+
+
+#footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: var(--mw);
+  z-index: 9999999999999;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  &>div {
+      display: flex;
+  align-items: center;
+  gap: 6px;
+  }
+  
+}
+
+
+a {
+  text-decoration: none;
+  color: skyblue;
+}
+
+#footer:not(:empty) {
+  background: rgba(255, 255, 255, 0.2); /* Translucent background */
+  backdrop-filter: blur(10px); /* The "frosted" effect */
+  -webkit-backdrop-filter: blur(10px); /* Safari support */
+
+  border: 1px solid rgba(255, 255, 255, 0.18); /* Subtle border */
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); /* Depth */
+  padding: 16px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.menu {
+  button {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    
+  }
+}
+
+#footerControls {
+  display: flex;
+  align-items: end;
+    gap: 3px;
+}
+
+.inpG {
+  display: inline-flex;
+  align-items: start;
+  justify-content: end;
+  flex-direction: column;
+  text-align: start;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 4px;
+  padding: 6px;
+  gap: 3px;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  small {
+    font-size: 0.7em;
+  }
+
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    flex-grow: 1;
+    margin: 0;
+  }
+  output {
+    font-family: monospace;
+    min-width: 32px;
+    text-align: end;
+    flex-shrink: 0;
+    color: red;
+    font-weight: bold;
+  }
+}
+
+.pause, .segment {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  position: relative;
+  box-sizing: border-box;
+  margin-left: 0.3em;
+}
+
+.pause {
+  border-left: 0.29em solid;
+  border-right: 0.29em solid;
+  margin-left: 0.33em;
+  margin-right: 0.33em;
+}
+
+.segment {
+  width: 1em;
+  border-top: 0.3em solid;
+  margin-bottom: -0.15em;
+}
+
+
+.pauseRow {
+  color: tomato
+}

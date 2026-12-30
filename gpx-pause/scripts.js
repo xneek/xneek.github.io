@@ -67,12 +67,12 @@ function draw() {
 
       polyline.bindPopup(
         `<li>` +
-        [
-          `Segment #${segmentIndex}`,
-          new Date(trackPart.dateStart).toLocaleTimeString(),
-          new Date(trackPart.dateEnd).toLocaleTimeString(),
-          new Date(trackPart.duration * 1000 + timeOffs).toLocaleTimeString(),
-        ].join("<li>"),
+          [
+            `Segment #${segmentIndex}`,
+            new Date(trackPart.dateStart).toLocaleTimeString(),
+            new Date(trackPart.dateEnd).toLocaleTimeString(),
+            new Date(trackPart.duration * 1000 + timeOffs).toLocaleTimeString(),
+          ].join("<li>"),
       );
 
       tableBody.append(
@@ -179,7 +179,7 @@ function draw() {
       crEl("th", {}, ((segmentsDistance / segmentsDuration) * 3.6).toFixed(1)),
     ),
   );
-  asideHeader.innerHTML = '';
+  asideHeader.innerHTML = "";
   asideHeader.append(
     crEl(
       "button",
@@ -222,15 +222,17 @@ function draw() {
 
             const link = document.createElement("a");
             link.href = url;
-            const newPart = "_без_пауз"
+            const newPart = "_без_пауз";
             link.download = filename
               ? filename
-                .split(".")
-                .map((x, i, all) =>
-                  i == all.length - 2 && !filename.includes(newPart) ? x + newPart : x,
-                )
+                  .split(".")
+                  .map((x, i, all) =>
+                    i == all.length - 2 && !filename.includes(newPart)
+                      ? x + newPart
+                      : x,
+                  )
 
-                .join(".")
+                  .join(".")
               : "track_cleaned.gpx";
             document.body.appendChild(link);
             link.click();
@@ -241,6 +243,36 @@ function draw() {
         },
       },
       "Скачать GPX без пауз",
+    ),
+  );
+
+  asideHeader.append(
+    crEl(
+      "button",
+      {
+        e: {
+          click: () => {
+            const gpxTitle =
+              doc?.querySelector("trk > name")?.textContent?.trim() ||
+              doc?.querySelector("metadata > name")?.textContent?.trim() ||
+              doc?.querySelector("rte > name")?.textContent?.trim() ||
+              "";
+
+            const cleanFileName = filename
+              ? filename.replace(/\.gpx$/i, "")
+              : "";
+
+            openShareCardModal(result, map, {
+              title: gpxTitle || cleanFileName || "Тренировка",
+              filename: filename || "track.gpx",
+                copyrightText1:  document.title,
+                copyrightText2: location.href,
+                copyrightImage: `https://htmlweb.ru/api/service/qr/?html&url=${encodeURI(location.href)}&level=L&size=4`,
+            });
+          },
+        },
+      },
+      "Карточка для соцсетей",
     ),
   );
 }
@@ -254,16 +286,34 @@ async function getPointsFromGpxFile(file) {
   doc = parser.parseFromString(fileContent, "text/xml");
   allCoordinates.length = 0;
 
+  const getNumTag = (parent, tagName) => {
+    const el =
+      parent.getElementsByTagNameNS("*", tagName)[0] ||
+      parent.getElementsByTagName(tagName)[0];
+    if (!el) return undefined;
+    const val = parseFloat(el.textContent?.trim());
+    return Number.isNaN(val) ? undefined : val;
+  };
+
   const segments = Array.from(doc.getElementsByTagName("trkseg"));
-  segments.forEach((seg, s) => {
+  segments.forEach((seg) => {
     const segmentTrkPts = Array.from(seg.getElementsByTagName("trkpt"));
 
-    segmentTrkPts.forEach((p, i, all) => {
+    segmentTrkPts.forEach((p) => {
       const timeText = p.getElementsByTagName("time")[0]?.textContent?.trim();
+
+      const elevation = getNumTag(p, "ele");
+      const heartRate = getNumTag(p, "hr");
+      // В Garmin TrackPointExtension температура пишется как atemp, но иногда встречается temp
+      const temperature = getNumTag(p, "atemp") ?? getNumTag(p, "temp");
+
       const d = [
         parseFloat(p.getAttribute("lat")),
         parseFloat(p.getAttribute("lon")),
         timeText ? new Date(timeText) : null,
+        elevation,
+        heartRate,
+        temperature,
       ];
 
       allCoordinates.push(d);

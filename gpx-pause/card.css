@@ -1,0 +1,170 @@
+/* card.css */
+
+#cardModal {
+  --brand-primary: #fe4542;
+  --brand-primary-hover: #e03633;
+  --surface-bg: #1e1e1e;
+  --control-bg: #2b2b2b;
+  --control-hover: #363636;
+  --border-color: #444444;
+
+  position: fixed;
+  inset: 0;
+  z-index: 10000000000000;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+#cardModal.open {
+  display: flex;
+}
+
+.card-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: var(--surface-bg);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.card-toolbar input[type="text"],
+.card-toolbar select,
+.card-toolbar button,
+.card-toolbar label {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--control-bg);
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.card-toolbar input[type="text"]:hover,
+.card-toolbar select:hover,
+.card-toolbar button:hover,
+.card-toolbar label:hover {
+  background: var(--control-hover);
+}
+
+.card-toolbar input[type="text"]:focus-visible,
+.card-toolbar select:focus-visible,
+.card-toolbar button:focus-visible,
+.card-toolbar label:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 1px;
+}
+
+.card-toolbar input[type="text"] {
+  width: 210px;
+  cursor: text;
+}
+
+.card-toolbar input[type="text"]:hover {
+  background: var(--control-bg);
+}
+
+.card-toolbar input[type="file"] {
+  display: none;
+}
+
+.card-toolbar button.accent {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  font-weight: 600;
+}
+
+.card-toolbar button.accent:hover {
+  background: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+}
+
+.card-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+  max-width: 1080px;
+  margin-bottom: 14px;
+  color: #e0e0e0;
+  font-size: 13px;
+}
+
+.card-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.card-options label:hover {
+  color: #ffffff;
+}
+
+.card-options input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--brand-primary);
+  cursor: pointer;
+}
+
+#shareCanvas {
+  max-height: calc(100dvh - 155px);
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  touch-action: none;
+  user-select: none;
+}
+
+#shareCanvas.draggable {
+  cursor: grab;
+}
+
+#shareCanvas.draggable:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 768px) {
+  #cardModal {
+    padding: 12px;
+  }
+
+  .card-toolbar {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .card-toolbar input[type="text"] {
+    width: 100%;
+  }
+
+  .card-options {
+    gap: 8px 12px;
+    font-size: 12px;
+  }
+
+  #shareCanvas {
+    max-height: calc(100dvh - 210px);
+  }
+}

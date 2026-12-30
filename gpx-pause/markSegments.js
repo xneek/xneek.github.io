@@ -14,7 +14,7 @@ const getMedian = (arr) => {
 
 /**
  * Разбивает трек на чередующиеся сегменты движения и паузы.
- * @param {Array<[number, number, Date|string|number]>} latLonDateArray
+ * @param {Array<[number, number, Date|string|number, number|undefined, number|undefined, number|undefined]>} latLonDateEleHrTempArray
  * @param {object} options
  * @returns {Array<{
  *   id: string,
@@ -23,10 +23,12 @@ const getMedian = (arr) => {
  *   dateEnd: Date,
  *   duration: number,
  *   distance: number,
- *   points: Array<{ globalIndex: number, lat: number, lon: number, time: number, speedMps: number }>
+ *   points: Array<{ globalIndex: number, lat: number, lon: number, time: number, speedMps: number, elevation?: number,
+heartRate?: number,
+temperature?: number, }>
  * }>}
  */
-function buildTrackTimeline(latLonDateArray = [], options = {}) {
+function buildTrackTimeline(latLonDateEleHrTempArray = [], options = {}) {
   const {
     maxRadiusMeters = 10,
     coreRadiusMeters = 4,
@@ -37,7 +39,7 @@ function buildTrackTimeline(latLonDateArray = [], options = {}) {
     mergeDistanceMeters = 25,
   } = options;
 
-  const len = latLonDateArray.length;
+  const len = latLonDateEleHrTempArray.length;
   if (len === 0) return [];
 
   const points = new Array(len);
@@ -47,7 +49,7 @@ function buildTrackTimeline(latLonDateArray = [], options = {}) {
 
   // ПРОХОД 1: Нормализация точек, расчёт дистанций/скорости и поиск кандидатов в паузы
   for (let i = 0; i < len; i++) {
-    const [lat, lon, rawTime] = latLonDateArray[i];
+    const [lat, lon, rawTime, ele, hr, temp] = latLonDateEleHrTempArray[i];
     const timeMs =
       rawTime instanceof Date
         ? rawTime.getTime()
@@ -73,6 +75,9 @@ function buildTrackTimeline(latLonDateArray = [], options = {}) {
       lon,
       time: timeMs,
       speedMps,
+      elevation: ele,
+      heartRate: hr,
+      temperature: temp,
     };
     points[i] = pt;
 
